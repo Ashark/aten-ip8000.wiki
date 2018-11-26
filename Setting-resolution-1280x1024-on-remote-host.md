@@ -9,4 +9,6 @@ It is a problem, when remote monitor is bigger, in my case also full hd.
 ### When using nouveau driver
 No need to disable kms. See [here](https://wiki.archlinux.org/index.php/Kernel_mode_setting#Forcing_modes).
 Just add kernel parameter video=1280x1024 to your bootloader.
+For early kms start (i.e. forcing this mode while in initramfs stage), edit /etc/mkinitcpio.conf by adding nouveau to MODULES=(...). Then run mkinitcpio -P.
+
 I still do not know if tty resolution can be changed in the fly.
