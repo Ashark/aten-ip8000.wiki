@@ -12,3 +12,11 @@ Just add kernel parameter video=1280x1024 to your bootloader.
 For early kms start (i.e. forcing this mode while in initramfs stage), edit /etc/mkinitcpio.conf by adding nouveau to MODULES=(...). Then run mkinitcpio -P.
 
 I still do not know if tty resolution can be changed in the fly.
+
+## In Windows 10
+There are two things in Windows 10: _Desktop resolution_ and _Active signal resolution_. Windows settings change Desktop resolution. It means that real resolution that goes to monitor stays unchanged and on monitor of remote system you see black fields around viewable area. ip8000 viewer strangely displays it: left side is placed correctly, but right side is moved to the left, so we see horizontally squashed image with black field on the right. So this mode is not what we want.
+
+To be able to change _Active signal resolution_, we can:
+ - in Display settings click Advanced display settings -> Display adapter properties for Display 1 -> then in appeared window click List All Modes -> select resolution there and click Apply.
+ - in Nvidia control panel click Change resolution -> select resolution there and click Apply.
+ - in Intel or Amd control panel you should also be able to change resolution, but I did not tested it.
